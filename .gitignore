@@ -1,0 +1,13 @@
+﻿# Node modules
+node_modules/
+
+# Build outputs
+release/
+dist/
+
+# Optional files
+.vscode/
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

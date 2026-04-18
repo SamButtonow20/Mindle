@@ -1,0 +1,5 @@
+const e = require('electron')
+console.log('TYPE:', typeof e)
+console.log('IS STRING:', typeof e === 'string')
+console.log('VALUE:', typeof e === 'string' ? e : JSON.stringify(Object.keys(e)))
+process.exit(0)
