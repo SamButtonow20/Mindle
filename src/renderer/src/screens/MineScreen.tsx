@@ -84,10 +84,12 @@ export default function MineScreen() {
         drawCave(caveRef.current.getContext('2d')!, caveRef.current.width, caveRef.current.height, t)
       }
 
-      setParticles(prev => prev
-        .map(p => ({ ...p, x: p.x + p.vx, y: p.y + p.vy, vy: p.vy + 0.22, life: p.life - dt * 1.6 }))
-        .filter(p => p.life > 0)
-      )
+      setParticles(prev => {
+        if (prev.length === 0) return prev
+        return prev
+          .map(p => ({ ...p, x: p.x + p.vx, y: p.y + p.vy, vy: p.vy + 0.22, life: p.life - dt * 1.6 }))
+          .filter(p => p.life > 0)
+      })
 
       frameRef.current = requestAnimationFrame(loop)
     }
@@ -366,6 +368,8 @@ function drawCave(ctx: CanvasRenderingContext2D, W: number, H: number, t: number
   // Torch sconces
   drawTorchSconce(ctx, W * 0.09,  H * 0.36, flicker1, t)
   drawTorchSconce(ctx, W * 0.91,  H * 0.34, flicker2, t)
+  drawTorchSconce(ctx, W * 0.15,  H * 0.68, flicker3, t)
+  drawTorchSconce(ctx, W * 0.85,  H * 0.70, flicker4, t)
 }
 
 function drawTorchLight(ctx: CanvasRenderingContext2D, x: number, y: number, intensity: number, W: number, H: number) {
@@ -490,8 +494,7 @@ function drawStalactites(ctx: CanvasRenderingContext2D, W: number, t: number) {
     p.moveTo(x - s.w / 2, 0)
     p.lineTo(x + s.w / 2, 0)
     p.quadraticCurveTo(x + s.w * 0.3, s.h * 0.65, x + 2, s.h + dripY)
-    p.quadraticCurveTo(x - 2, s.h * 0.75, x - s.w * 0.3, s.h * 0.65)
-    p.closePath()
+    p.quadraticCurveTo(x - s.w * 0.3, s.h * 0.65, x - s.w / 2, 0)
     ctx.fill(p)
 
     // Left-edge highlight (wet rock sheen)
