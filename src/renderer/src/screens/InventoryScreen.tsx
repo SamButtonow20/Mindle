@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useGameStore } from '../store/gameStore'
 import { getSkinById, RARITY_COLORS, RARITY_LABELS, type OwnedSkin, type ItemType } from '../data/skins'
-import { renderOwnedSkin } from '../engine/skinRenderer'
+import { renderOwnedSkinAsItem } from '../engine/skinRenderer'
 
 const SLOT_LABELS: Record<ItemType, string> = {
   helmet:  '⛑  Helmet',
@@ -145,7 +145,7 @@ function LoadoutSlot({ slot, item, skin, onUnequip }: {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    if (canvasRef.current && item) renderOwnedSkin(canvasRef.current, item)
+    if (canvasRef.current && item) renderOwnedSkinAsItem(canvasRef.current, item)
     else if (canvasRef.current) {
       const ctx = canvasRef.current.getContext('2d')!
       ctx.clearRect(0, 0, 56, 56)
@@ -202,7 +202,7 @@ function InventoryCard({ item, selected, equippedSlot, onClick }: {
   const skin = getSkinById(item.skinId)
 
   useEffect(() => {
-    if (canvasRef.current && skin) renderOwnedSkin(canvasRef.current, item)
+    if (canvasRef.current && skin) renderOwnedSkinAsItem(canvasRef.current, item)
   }, [item, skin])
 
   if (!skin) return null
@@ -258,7 +258,7 @@ function InspectPanel({ item, isEquipped, equippedSlot, onEquip, onUnequip, onCl
   const skin = getSkinById(item.skinId)
 
   useEffect(() => {
-    if (canvasRef.current && skin) renderOwnedSkin(canvasRef.current, item)
+    if (canvasRef.current && skin) renderOwnedSkinAsItem(canvasRef.current, item)
   }, [item, skin])
 
   if (!skin) return null

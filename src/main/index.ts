@@ -9,7 +9,7 @@ function createWindow(): void {
     minHeight: 700,
     show: false,
     autoHideMenuBar: true,
-    title: 'Motherloot',
+    title: 'Mindle',
     backgroundColor: '#06060f',
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),

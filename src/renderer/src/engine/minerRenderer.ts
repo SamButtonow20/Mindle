@@ -318,7 +318,7 @@ export function drawMiner(
 
   // helmet light color from equipped lantern
   const lightColor = equipped.lantern
-    ? RARITY_COLORS[getSkinById(equipped.lantern.skinId)!.rarity]
+    ? RARITY_COLORS[getSkinById(equipped.lantern.skinId)?.rarity ?? 'chipped']
     : '#ffee88'
 
   // outer glow
@@ -394,7 +394,7 @@ function drawPickaxe(
     ctx.drawImage(sc, -32, -20, 64, 36)
     ctx.restore()
     // rarity outline
-    const rarityCol = RARITY_COLORS[getSkinById(owned.skinId)!.rarity]
+    const rarityCol = RARITY_COLORS[getSkinById(owned.skinId)?.rarity ?? 'chipped']
     ctx.strokeStyle = rarityCol
     ctx.lineWidth = 2
     ctx.stroke(headPath)
@@ -417,8 +417,8 @@ function drawPickaxe(
 
   // glow for rare+
   if (owned) {
-    const skin = getSkinById(owned.skinId)!
-    if (['masterwork', 'legendary', 'mythic'].includes(skin.rarity)) {
+    const skin = getSkinById(owned.skinId)
+    if (skin && ['masterwork', 'legendary', 'mythic'].includes(skin.rarity)) {
       const gc = ctx.createRadialGradient(0, -8, 4, 0, -8, 40)
       gc.addColorStop(0, RARITY_COLORS[skin.rarity] + '88')
       gc.addColorStop(1, 'transparent')
@@ -452,7 +452,7 @@ function drawLantern(
   }
 
   const lanternColor = owned
-    ? RARITY_COLORS[getSkinById(owned.skinId)!.rarity]
+    ? RARITY_COLORS[getSkinById(owned.skinId)?.rarity ?? 'chipped']
     : '#ffcc66'
 
   // outer glow

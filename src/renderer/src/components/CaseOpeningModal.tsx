@@ -35,7 +35,8 @@ export default function CaseOpeningModal({ caseId, bulkCount, onClose, onOpen }:
       if (skin) opened.push(skin)
     }
     setResults(opened)
-  }, [phase, bulkCount, onOpen])
+    if (isBulk) setTimeout(() => setPhase('reveal'), 800)
+  }, [phase, bulkCount, onOpen, isBulk])
 
   const handleRevealDone = () => setPhase('reveal')
 

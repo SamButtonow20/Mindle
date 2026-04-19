@@ -2,7 +2,7 @@ import type { SkinDefinition, OwnedSkin, ItemType } from '../data/skins'
 import { getSkinById } from '../data/skins'
 
 // Seeded PRNG so pattern index always produces the same visual
-function seededRandom(seed: number) {
+export function seededRandom(seed: number) {
   let s = seed
   return () => {
     s = (s * 1664525 + 1013904223) & 0xffffffff

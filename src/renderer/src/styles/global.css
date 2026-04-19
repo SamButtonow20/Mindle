@@ -128,3 +128,23 @@ body {
   border: 1px solid var(--border);
   padding: 16px;
 }
+
+@keyframes event-slide-in {
+  from { transform: translateY(-30px) translateX(-50%); opacity: 0; }
+  to   { transform: translateY(0)     translateX(-50%); opacity: 1; }
+}
+
+@keyframes countdown-bar {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+@keyframes achievement-in {
+  from { transform: translateX(60px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
